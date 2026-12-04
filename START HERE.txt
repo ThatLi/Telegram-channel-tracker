@@ -1,0 +1,104 @@
+TELEGRAM OPPORTUNITY TRACKER
+
+This app runs on your Windows computer. It reads the TEXT and captions from
+one announcement channel you already subscribe to. It saves image attachments
+as references and uses your SoCLaaS model to organise the text. There is no OCR.
+It never sends Telegram messages or applies for opportunities.
+
+FIRST-TIME SETUP
+
+1. Double-click "1 - Set up.cmd" in this folder.
+2. At https://my.telegram.org, open "API development tools" and create an
+   application if you have not already. Use its api_id and api_hash in setup.
+   This is a user-account connection, not a BotFather bot token.
+3. Enter your SoCLaaS API key. The default endpoint comes from your guides:
+   https://soclaas-api.comp.nus.edu.sg/v1
+   The app lists models accessible to YOUR key. Select a chat model. It checks
+   the selection using one short fictional opportunity before proceeding.
+4. Sign in to Telegram with your phone number, login code, and two-step
+   password if enabled. Codes and passwords are hidden while typing.
+5. Pick the private channel from the numbered list. You do not need to share
+   its invitation link. Choose the history window (default: 30 days).
+6. The app saves the first batch and opens your tracker in your browser.
+   It then enables Windows automatic updates every 30 minutes while you are
+   signed in. If Windows refuses task creation, use "4 - Enable automatic
+   updates.cmd" later; "3 - Update now.cmd" still works.
+
+Do not paste API keys, Telegram codes or passwords into this chat.
+
+DAILY USE
+
+Open "2 - Open tracker.cmd" to view the searchable collection. Use its
+"Daily digest" link for posts published in the last 24 hours (Singapore time).
+Search matches full original text, extracted details and summaries. Multiple
+keywords must all match. Open "Read original message text" to verify details.
+Click an image for its saved original, or a Telegram post link for the source.
+Private Telegram links require an account that belongs to the channel.
+
+Refresh your browser after an automatic update. The page itself does not
+connect to Telegram or SoCLaaS. You can read it offline after collection.
+
+Use "3 - Update now.cmd" to collect immediately. You can close all command
+windows and the browser after setup: Windows runs the scheduled updates.
+Updates cannot run while the computer is off or asleep. When it wakes or you
+sign in again, the app resumes after the last saved message, in order.
+
+Default limits: 300 new messages and up to 20 new model requests per update.
+Large backlogs continue during subsequent runs; run "Update now" again to
+catch up sooner. Recent edits to the last 50 Telegram posts are refreshed.
+Older edits and source deletions are not mirrored automatically. This is a
+local archive, so already collected posts remain until you remove the archive.
+One post can contain several extracted opportunities. Albums stay together.
+Exact text duplicates share a card and summary, with all source links retained.
+
+SoCLaaS failures leave source text searchable and summaries pending. Those
+summaries are retried later, without repeatedly calling an unavailable service
+in the same update. Quota errors stop further model requests for that run.
+Image-only posts remain visible with their attachments; no facts are invented
+from images. Only common image formats up to 20 MiB are saved; other attachments
+remain accessible through the Telegram source link. No external links are
+automatically visited. AI results are suggestions: verify eligibility and dates.
+
+PRIVACY AND STORAGE
+
+The data folder contains the local database, original images, HTML tracker,
+daily digest, latest status, and an encrypted credentials.bin file.
+Credentials AND the Telegram sign-in session are encrypted using Windows
+current-user protection (DPAPI). The data folder is restricted to your Windows
+account and SYSTEM. Do not share it or put it in a shared/cloud-synced folder.
+Data is not portable to another Windows account just by copying the folder.
+Other programs running as your Windows user can still access the data.
+
+Only the selected channel's message text, captions and embedded URLs are sent
+to your configured SoCLaaS endpoint. Images and login information are not sent
+to the model. SoCLaaS still receives the selected private posts for processing.
+The app uses no model tools or automatic web browsing. Instructions inside
+channel posts or model responses cannot run commands or change your setup.
+
+TROUBLESHOOTING AND CONTROL
+
+- For a failed update, see data/status.txt and data/update.log. They do not
+  intentionally contain message text, credentials, or model responses.
+- If Telegram sign-in has expired, run setup again. Existing posts are kept.
+- If a model fails the fictional test, try another chat model. If access fails,
+  check your SoCLaaS key and whether your network needs the NUS VPN.
+- If a model repeatedly returns invalid JSON, run setup to select another one.
+- The source and summaries are saved before the HTML pages are generated.
+- Use "5 - Disable automatic updates.cmd" to stop scheduled checks.
+- To move this folder, disable automatic updates first, move it, and enable
+  updates from the new location while using the same Windows account.
+- To track another channel, use a separate copy of this app WITHOUT copying
+  its data folder. Switching an existing archive to another channel is blocked.
+- To revoke this app's Telegram access, terminate the "Local Opportunity
+  Tracker" session in Telegram Settings > Devices, then disable its updates.
+
+PREVIEW AND VALIDATION
+
+preview/tracker.html contains a clearly labelled fictional example, not your
+channel's posts. Automated tests cover local storage, duplicate handling,
+album grouping, extraction validation and safe HTML. Real account access,
+model generation and scheduled execution require completing setup first.
+
+The implementation uses Telethon and Python's standard library. Its SoCLaaS
+integration follows the API and quick-start PDFs you supplied. The model list
+is discovered from the API rather than relying on model names in examples.
