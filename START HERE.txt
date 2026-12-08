@@ -30,13 +30,60 @@ DAILY USE
 
 Open "2 - Open tracker.cmd" to view the searchable collection. Use its
 "Daily digest" link for posts published in the last 24 hours (Singapore time).
-Search matches full original text, extracted details and summaries. Multiple
-keywords must all match. Open "Read original message text" to verify details.
+Each role has its own card. Search matches that role's extracted details,
+summary and reference ID; neighbouring roles in the same announcement do not
+make it match. Multiple keywords must all match. Pending source-only posts
+remain searchable by their original text. Open "Read original announcement"
+to verify details and see other roles from the same source.
 Click an image for its saved original, or a Telegram post link for the source.
 Private Telegram links require an account that belongs to the channel.
 
+Use Eligibility keywords to match whole words in the role's listed eligibility
+(for example, UG SoC CS). All words must match; IS does not match ISE. This is
+a keyword filter, so use broader words for faculty-only listings and verify
+the original eligibility rules yourself.
+
+The default view hides expired listings and includes unconfirmed deadlines.
+Choose All listings, Expired only or Unconfirmed deadlines only to change it.
+Sort by soonest deadline, latest deadline or newest post. Unconfirmed dates
+sort last in both deadline sorts. A deadline remains open throughout its
+Singapore calendar date, without evaluating a closing time within that day.
+Reset filters restores the default view.
+
+Use Listing type to show Direct career opportunities (jobs, internships,
+scholarships and employment placements), Events and insight programmes, or
+Other / unclassified listings. A discovery/networking event is still an event
+when registration requires an application and selection. An employment
+programme can be a direct career opportunity; ambiguous ones remain Other.
+
+Event cards show Registration deadline and Event timing separately. For
+example, a January 29, 2027 registration deadline becomes 2027-01-29 while
+End of February 2027 stays approximate event timing with no invented days.
+Explicit supported event ranges, like February 24-25, 2027, store start/end
+dates separately. A single stated event date does not imply an end date.
+Sorting and expiry use application/registration closing dates, not event dates.
+An event with no confirmed registration deadline remains unconfirmed even
+when its timing is known.
+
+Dates like 18 Dec 26 become 2026-12-18. Explicit two-digit years mean 2000-2099.
+Month-first dates like January 29, 2027 and Jan. 29, 27 are also supported.
+A missing year, ambiguous numeric date or date range stays unconfirmed. The
+model cannot override the date parsed locally from its source quotation.
+Reference IDs are copied from the source, never converted into invented URLs.
+
+Direct source-listed application/registration URLs are preferred to tracking
+wrappers and poster documents using the listing's own application-link context.
+No unrelated role's URL is substituted. Supported wrappers are decoded locally
+only to match a direct URL independently listed in the message. Otherwise a
+valid original registration wrapper can remain. Linked websites and posters
+are never automatically opened to discover an application link. Hyperlink and
+URL-button labels are kept alongside their URLs for context.
+
 Refresh your browser after an automatic update. The page itself does not
 connect to Telegram or SoCLaaS. You can read it offline after collection.
+Reopening "2 - Open tracker.cmd" rebuilds saved views offline after app updates.
+Existing summaries stay visible while Update now or scheduled updates refresh
+them to extract newly introduced fields such as reference IDs.
 
 Use "3 - Update now.cmd" to collect immediately. You can close all command
 windows and the browser after setup: Windows runs the scheduled updates.
@@ -48,8 +95,9 @@ Large backlogs continue during subsequent runs; run "Update now" again to
 catch up sooner. Recent edits to the last 50 Telegram posts are refreshed.
 Older edits and source deletions are not mirrored automatically. This is a
 local archive, so already collected posts remain until you remove the archive.
-One post can contain several extracted opportunities. Albums stay together.
-Exact text duplicates share a card and summary, with all source links retained.
+One post can contain several extracted opportunities, displayed separately.
+They retain the shared original text and album attachments. Exact text reposts
+share summaries and source links instead of repeating the same role cards.
 
 SoCLaaS failures leave source text searchable and summaries pending. Those
 summaries are retried later, without repeatedly calling an unavailable service
